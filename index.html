@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Government Exam Memory Based Paper</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #122033;
+      --muted: #607087;
+      --primary: #0f6cff;
+      --primary-dark: #084bb4;
+      --success: #0b9b61;
+      --danger: #d93025;
+      --warn: #f59f00;
+      --line: #dbe3ef;
+      --shadow: 0 18px 50px rgba(18, 32, 51, 0.10);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(15,108,255,.16), transparent 25%),
+        radial-gradient(circle at 90% 0%, rgba(11,155,97,.12), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .watermark {
+      position: fixed;
+      inset: auto -40px 80px auto;
+      transform: rotate(-35deg);
+      font-weight: 900;
+      font-size: clamp(42px, 10vw, 110px);
+      color: rgba(15, 108, 255, 0.055);
+      pointer-events: none;
+      z-index: 0;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    .app {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffffff 0%, #edf5ff 100%);
+      border: 1px solid rgba(15, 108, 255, 0.14);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(from 160deg, #0f6cff, #10b981, #ffb020, #0f6cff);
+      color: white;
+      font-weight: 950;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 22px rgba(15,108,255,.22);
+      flex: 0 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 4.5vw, 38px);
+      line-height: 1.06;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: var(--primary-dark);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(18, 32, 51, 0.08);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .test-card {
+      grid-column: span 6;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .test-card:before {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(15,108,255,.08);
+      right: -55px;
+      top: -55px;
+    }
+
+    .test-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+
+    .test-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .meta {
+      background: #f2f6ff;
+      color: #22415f;
+      border: 1px solid #e2ebff;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .1s ease, opacity .1s ease, box-shadow .1s ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(15,108,255,.24);
+    }
+
+    .btn-secondary {
+      background: #eef3fb;
+      color: #23364f;
+    }
+
+    .btn-danger {
+      background: #ffe9e7;
+      color: var(--danger);
+    }
+
+    .btn-success {
+      background: #e5fff3;
+      color: var(--success);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .test-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .timer {
+      font-size: 18px;
+      font-weight: 950;
+      color: #fff;
+      background: linear-gradient(135deg, #102a43, #0f6cff);
+      border-radius: 16px;
+      padding: 10px 14px;
+      letter-spacing: .5px;
+    }
+
+    .progress-wrap {
+      height: 12px;
+      background: #e8eef7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f6cff, #10b981);
+      transition: width .25s ease;
+    }
+
+    .question-no {
+      color: var(--primary);
+      font-weight: 950;
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: clamp(20px, 4vw, 27px);
+      font-weight: 950;
+      line-height: 1.28;
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 13px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .option:hover {
+      border-color: rgba(15,108,255,.45);
+    }
+
+    .option.selected {
+      border-color: var(--primary);
+      background: #eef6ff;
+    }
+
+    .badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: #edf3fb;
+      color: #21405f;
+      font-weight: 950;
+      flex: 0 0 auto;
+    }
+
+    .option.selected .badge {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .actions button {
+      flex: 1;
+      min-width: 130px;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .qdot {
+      height: 42px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      font-weight: 950;
+      color: var(--muted);
+    }
+
+    .qdot.current {
+      background: #0f6cff;
+      color: white;
+      border-color: #0f6cff;
+    }
+
+    .qdot.answered {
+      background: #e6fff3;
+      color: #08764b;
+      border-color: #a4efcc;
+    }
+
+    .legend {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mini {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .m-current { background: #0f6cff; }
+    .m-answered { background: #0b9b61; }
+    .m-not { background: #dbe3ef; }
+
+    .result-hero {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .score-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 22px rgba(18, 32, 51, .06);
+    }
+
+    .score-card strong {
+      display: block;
+      font-size: clamp(24px, 6vw, 42px);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .score-card span {
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .chart-wrap {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    canvas {
+      max-width: 100%;
+      background: #fff;
+      border-radius: 18px;
+    }
+
+    .analysis {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .analysis-item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .analysis-item.correct {
+      border-color: #b7f1d3;
+      background: #f1fff8;
+    }
+
+    .analysis-item.wrong {
+      border-color: #ffc7c2;
+      background: #fff6f5;
+    }
+
+    .analysis-item.skipped {
+      border-color: #e1e7f0;
+      background: #f8fafc;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 20px 0 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .pill {
+        white-space: normal;
+      }
+      .test-card {
+        grid-column: span 12;
+      }
+      .test-layout {
+        grid-template-columns: 1fr;
+      }
+      .result-hero {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .chart-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .app {
+        padding: 12px;
+      }
+      .brand {
+        align-items: flex-start;
+      }
+      .logo {
+        width: 54px;
+        height: 54px;
+      }
+      .result-hero {
+        grid-template-columns: 1fr;
+      }
+      .palette {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .actions {
+        flex-direction: column;
+      }
+      .actions button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark"></div>
+
+  <main class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">MB</div>
+        <div>
+          <h1>Government Exam Memory Based Paper</h1>
+          <div class="subtitle">Banking / Govt Exams Memory Based Mock Tests</div>
+        </div>
+      </div>
+      <div class="pill">+1 Correct • -0.25 Wrong • 0 Skipped</div>
+    </header>
+
+    <section id="homeScreen" class="screen active">
+      <div class="card" style="margin-bottom:16px">
+        <h2 style="margin:0 0 8px">Available Mock Tests</h2>
+        <div class="small">Neeche se test select karo. Future mein naye exams isi website mein add kiye ja sakte hain.</div>
+      </div>
+      <div id="testList" class="grid"></div>
+      <div class="footer-note">Study Smart</div>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <div class="test-layout">
+        <div class="card">
+          <div class="topbar">
+            <div>
+              <div id="quizTitle" style="font-size:22px;font-weight:950"></div>
+              <div id="quizSub" class="small"></div>
+            </div>
+            <div id="timer" class="timer">00:00</div>
+          </div>
+          <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+          <div id="questionNo" class="question-no"></div>
+          <div id="questionText" class="question-text"></div>
+          <div id="options" class="options"></div>
+          <div class="actions">
+            <button class="btn-secondary" onclick="prevQuestion()">Previous</button>
+            <button class="btn-danger" onclick="clearResponse()">Clear Response</button>
+            <button class="btn-secondary" onclick="nextQuestion()">Next</button>
+            <button class="btn-primary" onclick="submitTest()">Submit</button>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3 style="margin:0">Question Palette</h3>
+          <div class="legend">
+            <span><i class="mini m-current"></i> Current Question</span>
+            <span><i class="mini m-answered"></i> Answered</span>
+            <span><i class="mini m-not"></i> Not Answered</span>
+          </div>
+          <div id="palette" class="palette"></div>
+          <button class="btn-secondary btn-full" style="margin-top:14px" onclick="goHome()">Back to Home</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="card">
+        <div class="topbar">
+          <div>
+            <h2 style="margin:0">Result Report</h2>
+            <div id="resultSub" class="small"></div>
+          </div>
+          <button class="btn-primary" onclick="goHome()">Go to Home</button>
+        </div>
+
+        <div id="resultCards" class="result-hero"></div>
+
+        <div class="chart-wrap">
+          <div class="card" style="box-shadow:none">
+            <h3 style="margin-top:0">Donut Chart</h3>
+            <canvas id="donutChart" width="280" height="280"></canvas>
+          </div>
+          <div class="card" style="box-shadow:none">
+            <h3 style="margin-top:0">Bar Chart</h3>
+            <canvas id="barChart" width="620" height="300"></canvas>
+          </div>
+        </div>
+
+        <h3>Question-wise Analysis</h3>
+        <div id="analysis" class="analysis"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TESTS = [
+  {
+    "id": "bihar-police-radio-operator-28-june-2026",
+    "title": "Bihar Police Radio Operator",
+    "subtitle": "28 June 2026 Memory Based Paper",
+    "durationMinutes": 25,
+    "marksCorrect": 1,
+    "marksWrong": -0.25,
+    "questions": [
+      {
+        "q": "Women’s Asia Hockey Cup 2025 ka venue kya tha?",
+        "options": [
+          "India",
+          "China",
+          "Japan",
+          "South Korea",
+          "Malaysia"
+        ],
+        "answer": 1,
+        "note": "Venue: China"
+      },
+      {
+        "q": "Canal Nagar Yojana kis state mein launch hui?",
+        "options": [
+          "Bihar",
+          "Uttar Pradesh",
+          "Madhya Pradesh",
+          "Rajasthan",
+          "Jharkhand"
+        ],
+        "answer": 0,
+        "note": "Launched in: Bihar"
+      },
+      {
+        "q": "International Youth Day kab manaya jata hai?",
+        "options": [
+          "10 August",
+          "11 August",
+          "12 August",
+          "13 August",
+          "15 August"
+        ],
+        "answer": 2,
+        "note": "Date: 12 August"
+      },
+      {
+        "q": "National Youth Day kab manaya jata hai?",
+        "options": [
+          "10 January",
+          "11 January",
+          "12 January",
+          "13 January",
+          "15 January"
+        ],
+        "answer": 2,
+        "note": "Related to: Swami Vivekananda"
+      },
+      {
+        "q": "India ka first rocket launch kis place se hua tha?",
+        "options": [
+          "Sriharikota, Andhra Pradesh",
+          "Thumba, Kerala",
+          "Balasore, Odisha",
+          "Pokhran, Rajasthan",
+          "Bengaluru, Karnataka"
+        ],
+        "answer": 1,
+        "note": "Place: Thumba, Kerala | Date: 21 November 1963"
+      },
+      {
+        "q": "Kerala ki capital kya hai?",
+        "options": [
+          "Kochi",
+          "Kozhikode",
+          "Thiruvananthapuram",
+          "Thrissur",
+          "Kannur"
+        ],
+        "answer": 2,
+        "note": "Ans: Thiruvananthapuram"
+      },
+      {
+        "q": "Constituent Assembly mein Bihar se first female member kaun thi?",
+        "options": [
+          "Sarojini Naidu",
+          "Sucheta Kriplani",
+          "Vijayalakshmi Pandit",
+          "Hansa Mehta",
+          "Ammu Swaminathan"
+        ],
+        "answer": 0,
+        "note": "Ans as provided: Sarojini Naidu"
+      },
+      {
+        "q": "Anandamath ke author kaun hain?",
+        "options": [
+          "Rabindranath Tagore",
+          "Bankim Chandra Chattopadhyay",
+          "Premchand",
+          "Bharatendu Harishchandra",
+          "Sarat Chandra Chattopadhyay"
+        ],
+        "answer": 1,
+        "note": "Author: Bankim Chandra Chattopadhyay"
+      },
+      {
+        "q": "Startup, Entrepreneurship and Innovation Policy / Initiative kis state ne launch ki?",
+        "options": [
+          "Gujarat",
+          "Maharashtra",
+          "Karnataka",
+          "Telangana",
+          "Bihar"
+        ],
+        "answer": 1,
+        "note": "Launched by: Maharashtra"
+      },
+      {
+        "q": "Champaran Satyagraha 1917 ke liye Mahatma Gandhi ko kisne invite kiya tha?",
+        "options": [
+          "Rajendra Prasad",
+          "Rajkumar Shukla",
+          "J. B. Kripalani",
+          "Mazharul Haque",
+          "Anugrah Narayan Sinha"
+        ],
+        "answer": 1,
+        "note": "Mahatma Gandhi was invited by Rajkumar Shukla."
+      },
+      {
+        "q": "Veer Budhu Bhagat ka sambandh kis vidroh se tha?",
+        "options": [
+          "Santhal Vidroh",
+          "Kol Vidroh",
+          "Coal Vidroh",
+          "Bhil Vidroh",
+          "Munda Vidroh"
+        ],
+        "answer": 2,
+        "note": "Ans: Coal Vidroh"
+      },
+      {
+        "q": "Austrian Racewalking Championship mein 10 km event mein gold kisne jeeta?",
+        "options": [
+          "Bhawna Jat",
+          "Priyanka Goswami",
+          "Manju Rani",
+          "K. T. Irfan",
+          "Khushbir Kaur"
+        ],
+        "answer": 1,
+        "note": "Time: 47:54"
+      },
+      {
+        "q": "One Health Summit 2026 ka host kaun sa desh hai?",
+        "options": [
+          "India",
+          "France",
+          "Japan",
+          "Germany",
+          "Brazil"
+        ],
+        "answer": 1,
+        "note": "Ans: France"
+      },
+      {
+        "q": "World Summit on Disaster Management (WSDM) 2025 kahan hua?",
+        "options": [
+          "New Delhi, Delhi",
+          "Dehradun, Uttarakhand",
+          "Lucknow, Uttar Pradesh",
+          "Bhopal, Madhya Pradesh",
+          "Patna, Bihar"
+        ],
+        "answer": 1,
+        "note": "Place: Dehradun | State: Uttarakhand"
+      },
+      {
+        "q": "First-ever FIFA Peace Prize kise diya gaya?",
+        "options": [
+          "Lionel Messi",
+          "Donald Trump",
+          "Gianni Infantino",
+          "Cristiano Ronaldo",
+          "Emmanuel Macron"
+        ],
+        "answer": 1,
+        "note": "Ans: Donald Trump"
+      },
+      {
+        "q": "Maithili bhasha ke liye 2021 Sahitya Akademi Prize kisne jeeta?",
+        "options": [
+          "Jagdish Prasad Mandal",
+          "Uday Narayan Singh",
+          "Lily Ray",
+          "Shefalika Verma",
+          "Dhirendra"
+        ],
+        "answer": 0,
+        "note": "Book: Pangu"
+      },
+      {
+        "q": "2023 Major Dhyan Chand Khel Ratna Award winner kaun the?",
+        "options": [
+          "Neeraj Chopra and P. V. Sindhu",
+          "Chirag Shetty and Satwiksairaj Rankireddy",
+          "Rohit Sharma and Virat Kohli",
+          "Rani Rampal and Harmanpreet Singh",
+          "Lovlina Borgohain and Mirabai Chanu"
+        ],
+        "answer": 1,
+        "note": "Winners: Chirag Shetty and Satwiksairaj Rankireddy"
+      },
+      {
+        "q": "Dec 2025 mein fighter aircraft escape system ka successful high-speed rocket sled test kis organisation ne conduct kiya?",
+        "options": [
+          "ISRO",
+          "DRDO",
+          "HAL",
+          "BHEL",
+          "BEL"
+        ],
+        "answer": 1,
+        "note": "Ans: DRDO"
+      },
+      {
+        "q": "April 2026 mein Navy Chief kaun the?",
+        "options": [
+          "Admiral R. Hari Kumar",
+          "Admiral Karambir Singh",
+          "Admiral Dinesh Kumar Tripathi",
+          "Admiral Sunil Lanba",
+          "Admiral Robin Dhowan"
+        ],
+        "answer": 2,
+        "note": "Ans: Admiral Dinesh Kumar Tripathi"
+      },
+      {
+        "q": "Lakhpati Didi Yojana kis UT/State mein launch hui?",
+        "options": [
+          "New Delhi",
+          "Bihar",
+          "Uttar Pradesh",
+          "Maharashtra",
+          "Rajasthan"
+        ],
+        "answer": 0,
+        "note": "Ans: New Delhi"
+      },
+      {
+        "q": "Anti-Drug Campaign / Operation March 2026 kis state mein launch hua?",
+        "options": [
+          "Assam",
+          "Mizoram",
+          "Manipur",
+          "Nagaland",
+          "Tripura"
+        ],
+        "answer": 1,
+        "note": "Ans: Mizoram"
+      },
+      {
+        "q": "Solar Phase-II Programme ka purpose kya hai?",
+        "options": [
+          "Climate-resilient solar irrigation ko scale karna",
+          "Solar rooftop subsidy ko band karna",
+          "Only coal power plants ko modernize karna",
+          "Electric vehicle charging tax badhana",
+          "Nuclear power irrigation ko promote karna"
+        ],
+        "answer": 0,
+        "note": "Region: South Asia and East Africa"
+      },
+      {
+        "q": "Pushkar Kumbh Mela 2025 kahan hua tha?",
+        "options": [
+          "Rajasthan",
+          "Uttarakhand",
+          "Uttar Pradesh",
+          "Madhya Pradesh",
+          "Gujarat"
+        ],
+        "answer": 1,
+        "note": "Ans: Uttarakhand"
+      }
+    ]
+  }
+];
+
+    let activeTest = null;
+    let currentIndex = 0;
+    let answers = [];
+    let timeLeft = 0;
+    let totalTime = 0;
+    let timerId = null;
+    let startedAt = null;
+
+    const $ = (id) => document.getElementById(id);
+    const letters = ["A", "B", "C", "D", "E"];
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      $(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderHome() {
+      const list = $("testList");
+      list.innerHTML = TESTS.map((t, i) => `
+        <div class="card test-card">
+          <h2 class="test-title">${t.title}</h2>
+          <div class="small">${t.subtitle}</div>
+          <div class="test-meta">
+            <span class="meta">${t.questions.length} Questions</span>
+            <span class="meta">${t.durationMinutes} Minutes</span>
+            <span class="meta">Memory Based</span>
+            
+          </div>
+          <button class="btn-primary btn-full" onclick="startTest(${i})">Start Test</button>
+        </div>
+      `).join("");
+    }
+
+    function startTest(index) {
+      activeTest = TESTS[index];
+      currentIndex = 0;
+      answers = Array(activeTest.questions.length).fill(null);
+      totalTime = activeTest.durationMinutes * 60;
+      timeLeft = totalTime;
+      startedAt = Date.now();
+      $("quizTitle").textContent = activeTest.title;
+      $("quizSub").textContent = activeTest.subtitle;
+      showScreen("quizScreen");
+      renderQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      updateTimer();
+      timerId = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          submitTest(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimer() {
+      const m = Math.floor(Math.max(timeLeft,0) / 60).toString().padStart(2, "0");
+      const s = Math.floor(Math.max(timeLeft,0) % 60).toString().padStart(2, "0");
+      $("timer").textContent = `${m}:${s}`;
+    }
+
+    function renderQuestion() {
+      const q = activeTest.questions[currentIndex];
+      $("questionNo").textContent = `Question ${currentIndex + 1} of ${activeTest.questions.length}`;
+      $("questionText").textContent = q.q;
+      $("progress").style.width = `${((currentIndex + 1) / activeTest.questions.length) * 100}%`;
+
+      $("options").innerHTML = q.options.map((opt, idx) => `
+        <div class="option ${answers[currentIndex] === idx ? "selected" : ""}" onclick="selectOption(${idx})">
+          <span class="badge">${letters[idx]}</span>
+          <span>${opt}</span>
+        </div>
+      `).join("");
+
+      renderPalette();
+    }
+
+    function renderPalette() {
+      $("palette").innerHTML = activeTest.questions.map((_, idx) => `
+        <button class="qdot ${idx === currentIndex ? "current" : ""} ${answers[idx] !== null ? "answered" : ""}" onclick="jumpTo(${idx})">${idx + 1}</button>
+      `).join("");
+    }
+
+    function selectOption(idx) {
+      answers[currentIndex] = idx;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeTest.questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderQuestion();
+    }
+
+    function clearResponse() {
+      answers[currentIndex] = null;
+      renderQuestion();
+    }
+
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${m}m ${s}s`;
+    }
+
+    function getGrade(accuracy) {
+      if (accuracy >= 90) return "A+";
+      if (accuracy >= 75) return "A";
+      if (accuracy >= 60) return "B";
+      if (accuracy >= 45) return "C";
+      return "Need Practice";
+    }
+
+    function submitTest(auto = false) {
+      if (!activeTest) return;
+      if (!auto) {
+        const ok = confirm("Test submit karna hai?");
+        if (!ok) return;
+      }
+      clearInterval(timerId);
+      const total = activeTest.questions.length;
+      let correct = 0, wrong = 0, skipped = 0;
+
+      activeTest.questions.forEach((q, idx) => {
+        if (answers[idx] === null) skipped++;
+        else if (answers[idx] === q.answer) correct++;
+        else wrong++;
+      });
+
+      const score = (correct * activeTest.marksCorrect) + (wrong * activeTest.marksWrong);
+      const accuracy = total - skipped === 0 ? 0 : (correct / (total - skipped)) * 100;
+      const timeTaken = totalTime - timeLeft;
+      const grade = getGrade(accuracy);
+
+      $("resultSub").textContent = `${activeTest.title} • ${activeTest.subtitle}`;
+
+      const cards = [
+        ["Score", score.toFixed(2)],
+        ["Correct", correct],
+        ["Wrong", wrong],
+        ["Skipped", skipped],
+        ["Accuracy", `${accuracy.toFixed(2)}%`],
+        ["Time Taken", formatTime(timeTaken)],
+        ["Grade", grade],
+        ["Total Questions", total]
+      ];
+
+      $("resultCards").innerHTML = cards.map(([label, value]) => `
+        <div class="score-card">
+          <strong>${value}</strong>
+          <span>${label}</span>
+        </div>
+      `).join("");
+
+      renderAnalysis();
+      drawDonut(correct, wrong, skipped);
+      drawBar(correct, wrong, skipped, score);
+      showScreen("resultScreen");
+    }
+
+    function renderAnalysis() {
+      $("analysis").innerHTML = activeTest.questions.map((q, idx) => {
+        const user = answers[idx];
+        const status = user === null ? "skipped" : user === q.answer ? "correct" : "wrong";
+        const statusText = status === "correct" ? "Correct" : status === "wrong" ? "Wrong" : "Skipped";
+        const yourAns = user === null ? "Not Attempted" : `${letters[user]}. ${q.options[user]}`;
+        const correctAns = `${letters[q.answer]}. ${q.options[q.answer]}`;
+        return `
+          <div class="analysis-item ${status}">
+            <div style="font-weight:950;margin-bottom:6px">Q${idx + 1}. ${q.q}</div>
+            <div class="small"><b>Status:</b> ${statusText}</div>
+            <div class="small"><b>Your Answer:</b> ${yourAns}</div>
+            <div class="small"><b>Correct Answer:</b> ${correctAns}</div>
+            <div class="small"><b>Note:</b> ${q.note}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function drawDonut(correct, wrong, skipped) {
+      const canvas = $("donutChart");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const data = [correct, wrong, skipped];
+      const colors = ["#0b9b61", "#d93025", "#9aa8ba"];
+      const labels = ["Correct", "Wrong", "Skipped"];
+      const total = data.reduce((a,b)=>a+b,0) || 1;
+      let start = -Math.PI / 2;
+      data.forEach((value, i) => {
+        const angle = (value / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(140,140);
+        ctx.arc(140,140,105,start,start+angle);
+        ctx.closePath();
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+        start += angle;
+      });
+      ctx.beginPath();
+      ctx.arc(140,140,58,0,Math.PI*2);
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+      ctx.fillStyle = "#122033";
+      ctx.font = "900 26px system-ui";
+      ctx.textAlign = "center";
+      ctx.fillText(total + " Qs", 140, 135);
+      ctx.font = "800 13px system-ui";
+      ctx.fillStyle = "#607087";
+      ctx.fillText("Attempt Report", 140, 158);
+
+      labels.forEach((label, i) => {
+        ctx.fillStyle = colors[i];
+        ctx.fillRect(20, 220 + i*20, 12, 12);
+        ctx.fillStyle = "#122033";
+        ctx.font = "800 13px system-ui";
+        ctx.textAlign = "left";
+        ctx.fillText(`${label}: ${data[i]}`, 40, 231 + i*20);
+      });
+    }
+
+    function drawBar(correct, wrong, skipped, score) {
+      const canvas = $("barChart");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const labels = ["Correct", "Wrong", "Skipped", "Score"];
+      const values = [correct, wrong, skipped, Math.max(score, 0)];
+      const colors = ["#0b9b61", "#d93025", "#9aa8ba", "#0f6cff"];
+      const max = Math.max(...values, 1);
+      ctx.fillStyle = "#122033";
+      ctx.font = "900 16px system-ui";
+      ctx.fillText("Performance Overview", 22, 28);
+
+      const baseY = 250;
+      const barW = 80;
+      const gap = 55;
+      values.forEach((v, i) => {
+        const h = (v / max) * 160;
+        const x = 42 + i * (barW + gap);
+        const y = baseY - h;
+        ctx.fillStyle = colors[i];
+        roundRect(ctx, x, y, barW, h, 12);
+        ctx.fill();
+        ctx.fillStyle = "#122033";
+        ctx.font = "900 16px system-ui";
+        ctx.textAlign = "center";
+        ctx.fillText(String(v.toFixed ? v.toFixed(i===3?2:0) : v), x + barW/2, y - 10);
+        ctx.fillStyle = "#607087";
+        ctx.font = "800 13px system-ui";
+        ctx.fillText(labels[i], x + barW/2, 278);
+      });
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w/2, Math.abs(h)/2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h);
+      ctx.lineTo(x, y + h);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function goHome() {
+      clearInterval(timerId);
+      activeTest = null;
+      showScreen("homeScreen");
+      renderHome();
+    }
+
+    renderHome();
+  </script>
+</body>
+</html>
